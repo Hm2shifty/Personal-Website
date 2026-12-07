@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonld?: object;
+}
+const { title, description, image = '/og.png', jsonld } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body class={import.meta.env.DEV ? 'dev' : undefined}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <nav class="wrap">
+        <a class="mark" href="/">Heth Maheswari</a>
+        <ul>
+          <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a></li>
+          <li>
+            <a href="/projects/" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
+          </li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>© {new Date().getFullYear()} Heth Maheswari. Built in Mississauga.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-head { border-bottom: 1.5px solid var(--ink); background: var(--paper); }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+  .mark { font-weight: 800; color: var(--ink); text-decoration: none; font-size: 1.1rem; letter-spacing: -0.01em; }
+  ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 28px); margin: 0; padding: 0; }
+  nav ul a { color: var(--graphite); text-decoration: none; font-weight: 500; padding: 6px 0; }
+  nav ul a:hover, nav ul a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .site-foot { border-top: 1px solid var(--rule); margin-top: 96px; padding: 28px 0; color: var(--graphite); font-size: 0.9rem; }
+  .site-foot p { margin: 0; }
+</style>

@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
+---
+<Base
+  title="Projects — Heth Maheswari"
+  description="Robots, computer-vision systems and assistive devices designed and built by Heth Maheswari, with design notes, CAD and code for each."
+>
+  <section class="wrap head">
+    <h1>Projects</h1>
+    <p>
+      Everything I've built or am building. Open a project for the full engineering story:
+      design decisions, CAD, electronics, code and test results.
+    </p>
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button type="button" aria-pressed="true" data-tag="">All</button>
+      {tags.map((t) => <button type="button" aria-pressed="false" data-tag={t}>{t}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap grid" id="grid">
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('#grid .card');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => {
+        c.hidden = !!tag && !(c.dataset.tags ?? '').split('|').includes(tag);
+      });
+    })
+  );
+</script>
+
+<style>
+  .head { padding-top: clamp(32px, 6vw, 64px); }
+  .head h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 32px; }
+  .filters button {
+    font: inherit; font-size: 0.9rem; font-weight: 500;
+    padding: 6px 14px; cursor: pointer;
+    background: var(--sheet); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px;
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .grid :global(.card[hidden]) { display: none; }
+</style>

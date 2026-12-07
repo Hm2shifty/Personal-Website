@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const featured = (await getCollection('projects', (p) => p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+// ---- Edit your details here ----
+const EMAIL = 'hello@hethmaheswari.com';
+const LINKS = [
+  { label: 'GitHub', url: 'https://github.com/Hm2shifty' },
+  { label: 'Devpost', url: 'https://devpost.com/Hm2shifty' },
+  // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-handle' },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Heth Maheswari',
+  url: 'https://hethmaheswari.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Mississauga', addressRegion: 'ON', addressCountry: 'CA' },
+  knowsAbout: ['Robotics', 'Computer vision', 'Assistive technology', 'Biomedical engineering'],
+  sameAs: LINKS.map((l) => l.url),
+};
+---
+<Base
+  title="Heth Maheswari — Robotics and assistive technology"
+  description="Heth Maheswari is a student engineer in Mississauga building robots, computer-vision systems and assistive devices, headed for biomedical engineering."
+  jsonld={jsonld}
+>
+  <section class="hero wrap">
+    <div class="sheet">
+      <div class="drawing">
+        <h1>Heth<br />Maheswari</h1>
+        <p class="lede">
+          I design and build robots, vision systems and assistive devices, and I'm heading into
+          biomedical engineering to bring that work closer to patients.
+        </p>
+        <p class="cta">
+          <a class="btn" href="/projects/">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </p>
+      </div>
+
+      <dl class="titleblock">
+        <div class="tb-title"><dt>Drawing</dt><dd>Heth Maheswari, student engineer</dd></div>
+        <div><dt>Location</dt><dd>Mississauga, Ontario</dd></div>
+        <div><dt>Disciplines</dt><dd>Robotics, computer vision, assistive tech</dd></div>
+        <div><dt>Next revision</dt><dd>Biomedical Engineering, 2027</dd></div>
+        <div><dt>Shop</dt><dd>Bambu X1C, A2L, soldering bench</dd></div>
+        <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm an IB Diploma student taking HL Math, Physics and Chemistry. Most of my time outside
+          class goes into building things: I captain FTC robotics team Swervo 26256, and I take
+          hackathon prototypes further once the weekend ends.
+        </p>
+        <p>
+          I'm drawn to engineering that helps people move and see. My Extended Essay looks at
+          gait-based robotic legs for prosthetics, and I'm researching physics-informed neural
+          networks for modelling brain aneurysms. Long term, I want to study medicine.
+        </p>
+      </div>
+      <ul class="record">
+        <li><strong>1st place</strong>, Hack the Ridge 2026, with AeroGuard</li>
+        <li><strong>Winner</strong>, STEAM IC conference, with assistive smart glasses</li>
+        <li><strong>Provincial champion</strong>, DECA, ICDC qualifier</li>
+        <li><strong>Captain</strong>, FTC Swervo 26256</li>
+        <li><strong>Training Warrant Officer</strong>, Army Cadets</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="featured wrap" aria-labelledby="feat-h">
+    <div class="sec-head">
+      <h2 id="feat-h">Selected work</h2>
+      <a href="/projects/">All projects</a>
+    </div>
+    <div class="grid">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="contact" class="contact wrap" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>
+      For collaborations, competitions or questions about a build, email me at
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+    </p>
+    <ul>{LINKS.map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}</ul>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(28px, 6vw, 64px); }
+  .sheet {
+    position: relative;
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 6px;
+    margin: 7px;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .drawing {
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px) clamp(28px, 5vw, 56px);
+    background-image:
+      linear-gradient(var(--paper) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1 { font-size: clamp(3.2rem, 11vw, 7rem); line-height: 0.9; letter-spacing: -0.045em; margin-bottom: 0.35em; }
+  .lede { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 34ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; font-weight: 600;
+    background: var(--ink); color: var(--sheet); text-decoration: none; border: 1.5px solid var(--ink);
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--sheet); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--accent-soft); color: var(--ink); border-color: var(--ink); }
+
+  .titleblock {
+    margin: 0;
+    border-top: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 0.9rem;
+  }
+  .titleblock > div { padding: 10px 14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .titleblock > div:nth-child(2n+1):not(.tb-title) { border-right: none; }
+  .tb-title { grid-column: 1 / -1; border-right: none !important; }
+  .tb-title dd { font-weight: 800; font-size: 1.05rem; }
+  .titleblock > div:last-child, .titleblock > div:nth-last-child(2) { border-bottom: none; }
+  dt { color: var(--graphite); font-size: 0.78rem; }
+  dd { margin: 0; font-weight: 600; }
+
+  @media (min-width: 860px) {
+    .sheet { grid-template-columns: minmax(0, 1fr) 300px; }
+    .titleblock { border-top: none; border-left: 1.5px solid var(--ink); grid-template-columns: 1fr; align-content: end; }
+    .titleblock > div { border-right: none !important; border-bottom: 1px solid var(--ink) !important; }
+    .titleblock > div:last-child { border-bottom: none !important; }
+  }
+
+  section + section { margin-top: clamp(64px, 10vw, 112px); }
+  .about-grid { display: grid; gap: 32px; }
+  @media (min-width: 860px) { .about-grid { grid-template-columns: 1.4fr 1fr; gap: 56px; } }
+  .record { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
+  .record li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--graphite); }
+  .record strong { color: var(--ink); }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+
+  .contact ul { list-style: none; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+</style>
