@@ -53,6 +53,10 @@ const SOCIAL_LINKS = [
     <header class="site-head">
       <nav class="wrap">
         <a class="mark" href="/">Heth Maheswari</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <div class="nav-content" id="main-navigation">
         <ul>
           <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a></li>
           <li>
@@ -74,8 +78,29 @@ const SOCIAL_LINKS = [
             </a>
           ))}
         </div>
+        </div>
       </nav>
     </header>
+
+    <script>
+      const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const navContent = document.querySelector<HTMLElement>('#main-navigation');
+
+      menuToggle?.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        navContent?.classList.toggle('is-open', !isOpen);
+      });
+
+      navContent?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menuToggle?.setAttribute('aria-expanded', 'false');
+          menuToggle?.setAttribute('aria-label', 'Open navigation menu');
+          navContent.classList.remove('is-open');
+        });
+      });
+    </script>
 
     <main id="main"><slot /></main>
 
@@ -105,7 +130,9 @@ const SOCIAL_LINKS = [
 
 <style>
   .site-head { border-bottom: 1.5px solid var(--ink); background: var(--paper); }
-  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .menu-toggle { display: none; }
+  .nav-content { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
   .mark { font-weight: 800; color: var(--ink); text-decoration: none; font-size: 1.1rem; letter-spacing: -0.01em; }
   ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 28px); margin: 0; padding: 0; }
   nav ul a { color: var(--graphite); text-decoration: none; font-weight: 500; padding: 6px 0; }
@@ -148,10 +175,35 @@ const SOCIAL_LINKS = [
     font-weight: 700;
   }
   .resume-link:hover { background: var(--ink); color: var(--sheet); }
-  @media (max-width: 720px) {
-    nav { padding-top: 12px; padding-bottom: 12px; }
-    nav ul { order: 3; width: 100%; gap: 14px; overflow-x: auto; }
-    .social-nav { margin-left: auto; }
+  @media (max-width: 920px) {
+    nav { position: relative; min-height: 64px; }
+    .menu-toggle { display: grid; margin-left: auto; }
+    .nav-content {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      top: calc(100% - 1px);
+      left: var(--gutter);
+      right: var(--gutter);
+      padding: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .nav-content.is-open { display: grid; gap: 16px; }
+    nav ul { display: grid; width: 100%; gap: 4px; }
+    nav ul a { display: block; padding: 10px 8px; }
+    .social-nav { width: 100%; flex-wrap: wrap; }
+  }
+  @media (max-width: 600px) {
+    .mark { font-size: 1rem; }
+    .nav-content { left: 16px; right: 16px; }
+    .site-foot .wrap { align-items: flex-start; }
+    .site-foot p { width: 100%; }
+    .social-links { width: 100%; }
   }
   svg { width: 1.2em; height: 1.2em; }
+  @media (min-width: 721px) {
+    .menu-toggle { display: none; }
+  }
 </style>
