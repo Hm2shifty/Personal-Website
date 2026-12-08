@@ -13,8 +13,9 @@ const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
 
 const SOCIAL_LINKS = [
-  { label: 'Instagram — Personal', shortLabel: 'Personal', url: 'https://www.instagram.com/heth.maheswari/' },
-  { label: 'Instagram — Engineering', shortLabel: 'Engineering', url: 'https://www.instagram.com/buildwithheth/' },
+  { label: 'Instagram — Personal', url: 'https://www.instagram.com/heth.maheswari/', kind: 'instagram' },
+  { label: 'Instagram — Engineering', url: 'https://www.instagram.com/buildwithheth/', kind: 'instagram' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/heth-maheswari/', kind: 'linkedin' },
 ];
 ---
 <!doctype html>
@@ -54,12 +55,17 @@ const SOCIAL_LINKS = [
             <a href="/projects/" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
           </li>
           <li><a href="/experiences/" aria-current={path.startsWith('/experiences') ? 'page' : undefined}>Experiences</a></li>
+          <li><a href="/credentials/" aria-current={path.startsWith('/credentials') ? 'page' : undefined}>Credentials</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
-        <div class="social-nav" aria-label="Instagram accounts">
+        <div class="social-nav" aria-label="Social links">
           {SOCIAL_LINKS.map(link => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-              Instagram — {link.shortLabel}
+            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+              {link.kind === 'instagram' ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.7H2.4V21h2.8V8.7ZM3.8 7A1.8 1.8 0 1 0 3.8 3.4 1.8 1.8 0 0 0 3.8 7ZM21.6 14.1c0-3.7-2-5.5-4.7-5.5-2.2 0-3.1 1.2-3.7 2v-2H10.4V21h2.8v-6.1c0-1.6.3-3.2 2.3-3.2 2 0 2 1.8 2 3.3V21h2.8l1.3-6.9Z"/></svg>
+              )}
             </a>
           ))}
         </div>
@@ -71,10 +77,17 @@ const SOCIAL_LINKS = [
     <footer class="site-foot">
       <div class="wrap">
         <p>© {new Date().getFullYear()} Heth Maheswari. Built in Mississauga.</p>
+        <a class="resume-link" href="/heth-maheswari-resume.pdf" download aria-label="Download resume" title="Download resume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+        </a>
         <div class="social-links">
           {SOCIAL_LINKS.map(link => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-              {link.shortLabel}
+            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+              {link.kind === 'instagram' ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.7H2.4V21h2.8V8.7ZM3.8 7A1.8 1.8 0 1 0 3.8 3.4 1.8 1.8 0 0 0 3.8 7ZM21.6 14.1c0-3.7-2-5.5-4.7-5.5-2.2 0-3.1 1.2-3.7 2v-2H10.4V21h2.8v-6.1c0-1.6.3-3.2 2.3-3.2 2 0 2 1.8 2 3.3V21h2.8l1.3-6.9Z"/></svg>
+              )}
             </a>
           ))}
         </div>
@@ -94,20 +107,40 @@ const SOCIAL_LINKS = [
   .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .site-foot p { margin: 0; }
   .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .social-links a {
-    color: var(--ink); text-decoration: none; font-weight: 700;
-    border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 10px;
+  .social-links a, .social-nav a {
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    padding: 7px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
   }
-  .social-links a:hover { background: var(--ink); color: var(--sheet); }
-  .social-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-  .social-nav a {
-    color: var(--ink); text-decoration: none; font-size: 0.78rem; font-weight: 700;
-    padding: 5px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+  .social-links svg, .social-nav svg, .resume-link svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
   }
-  .social-nav a:hover { background: var(--ink); color: var(--sheet); }
+  .social-links a { color: var(--ink); }
+  .social-links a:hover, .social-nav a:hover { background: var(--ink); color: var(--sheet); }
+  .social-nav a { color: var(--ink); }
+  .resume-link {
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+  .resume-link:hover { background: var(--ink); color: var(--sheet); }
   @media (max-width: 720px) {
     nav { padding-top: 12px; padding-bottom: 12px; }
     nav ul { order: 3; width: 100%; gap: 14px; overflow-x: auto; }
     .social-nav { margin-left: auto; }
   }
+  svg { width: 1.2em; height: 1.2em; }
 </style>
