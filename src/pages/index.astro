@@ -33,15 +33,6 @@ const jsonld = {
   <section class="hero wrap">
     <div class="sheet">
       <div class="drawing">
-        <div class="profile">
-          <div class="portrait" id="portrait">
-            <span>Profile photo</span>
-          </div>
-          <label class="photo-upload" for="profile-photo">
-            Upload your face
-            <input id="profile-photo" type="file" accept="image/*" />
-          </label>
-        </div>
         <h1>Heth<br />Maheswari</h1>
         <p class="lede">
           I design and build robots, vision systems and assistive devices, and I'm heading into
@@ -53,14 +44,19 @@ const jsonld = {
         </p>
       </div>
 
-      <dl class="titleblock">
-        <div class="tb-title"><dt>Drawing</dt><dd>Heth Maheswari, student engineer</dd></div>
-        <div><dt>Location</dt><dd>Mississauga, Ontario</dd></div>
-        <div><dt>Disciplines</dt><dd>Robotics, computer vision, assistive tech</dd></div>
-        <div><dt>Next revision</dt><dd>Biomedical Engineering, 2027</dd></div>
-        <div><dt>Shop</dt><dd>Bambu X1C, A2L, soldering bench</dd></div>
-        <div><dt>Sheet</dt><dd>1 of 1</dd></div>
-      </dl>
+      <aside class="side-panel">
+        <div class="portrait">
+          <img src="/hethm.png" alt="Heth Maheswari" />
+        </div>
+        <dl class="titleblock">
+          <div class="tb-title"><dt>Drawing</dt><dd>Heth Maheswari, student engineer</dd></div>
+          <div><dt>Location</dt><dd>Mississauga, Ontario</dd></div>
+          <div><dt>Disciplines</dt><dd>Robotics, computer vision, assistive tech</dd></div>
+          <div><dt>Next revision</dt><dd>Biomedical Engineering, 2027</dd></div>
+          <div><dt>Shop</dt><dd>Bambu X1C, A2L, soldering bench</dd></div>
+          <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -109,25 +105,6 @@ const jsonld = {
   </section>
 </Base>
 
-<script>
-  const input = document.querySelector<HTMLInputElement>('#profile-photo');
-  const portrait = document.querySelector<HTMLElement>('#portrait');
-
-  input?.addEventListener('change', () => {
-    const file = input.files?.[0];
-    if (!file || !portrait) return;
-
-    const reader = new FileReader();
-    reader.addEventListener('load', () => {
-      portrait.innerHTML = '';
-      portrait.style.backgroundImage = `url("${reader.result}")`;
-      portrait.style.backgroundSize = 'cover';
-      portrait.style.backgroundPosition = 'center';
-    });
-    reader.readAsDataURL(file);
-  });
-</script>
-
 <style>
   .hero { padding-top: clamp(28px, 6vw, 64px); }
   .sheet {
@@ -148,55 +125,28 @@ const jsonld = {
       linear-gradient(90deg, var(--paper) 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  .profile {
-    position: absolute;
-    top: 32px;
-    right: 32px;
+  .side-panel {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
   }
   .portrait {
-    width: 96px;
-    height: 96px;
+    width: 112px;
+    height: 112px;
+    margin: 24px auto 16px;
     border-radius: 50%;
     background: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--sheet);
-    font-weight: 600;
-    position: relative;
+    border: 2px solid var(--ink);
     overflow: hidden;
   }
   .portrait img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%;
-  }
-  .photo-upload {
-    display: inline-block;
-    padding: 8px 12px;
-    background: var(--accent);
-    color: var(--sheet);
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    text-align: center;
-  }
-  .photo-upload:hover { background: #005e58; }
-  .photo-upload input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
+    object-position: center;
   }
   @media (max-width: 859px) {
     .profile { position: static; align-items: flex-end; margin-bottom: 20px; }
+    .portrait { margin: 20px auto; }
   }
   h1 {
     font-size: clamp(3.2rem, 11vw, 7rem);
@@ -231,7 +181,8 @@ const jsonld = {
 
   @media (min-width: 860px) {
     .sheet { grid-template-columns: minmax(0, 1fr) 300px; }
-    .titleblock { border-top: none; border-left: 1.5px solid var(--ink); grid-template-columns: 1fr; align-content: end; }
+    .side-panel { border-left: 1.5px solid var(--ink); }
+    .titleblock { border-top: 1.5px solid var(--ink); border-left: none; grid-template-columns: 1fr; align-content: end; margin-top: auto; }
     .titleblock > div { border-right: none !important; border-bottom: 1px solid var(--ink) !important; }
     .titleblock > div:last-child { border-bottom: none !important; }
   }
