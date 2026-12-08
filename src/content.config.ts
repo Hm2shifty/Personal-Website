@@ -20,6 +20,11 @@ const projects = defineCollection({
     links: z
       .array(z.object({ label: z.string(), url: z.string() }))
       .default([]),
+    gallery: z.array(z.object({
+      src: z.string(),
+      alt: z.string().default('Project image'),
+      caption: z.string().optional(),
+    })).default([]),
   }),
 });
 

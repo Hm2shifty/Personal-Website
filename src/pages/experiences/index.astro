@@ -7,18 +7,21 @@ const experiences = [
     organization: 'FTC Team Swervo 26256',
     period: 'Present',
     description: 'Lead robot strategy, team coordination, engineering documentation and competition preparation.',
+    gallery: [],
   },
   {
     role: 'Training Warrant Officer',
     organization: 'Royal Canadian Army Cadets',
     period: 'Present',
     description: 'Support training, leadership development and organized team activities.',
+    gallery: [],
   },
   {
     role: 'Student Researcher',
     organization: 'Robotics, Computer Vision and Biomedical Engineering',
     period: 'Present',
     description: 'Build assistive technology and investigate physics-informed models and gait-based robotic systems.',
+    gallery: [],
   },
 ];
 ---
@@ -41,6 +44,16 @@ const experiences = [
           <h2>{experience.role}</h2>
           <p class="organization">{experience.organization}</p>
           <p>{experience.description}</p>
+          {experience.gallery.length > 0 && (
+            <div class="experience-gallery">
+              {experience.gallery.map((image) => (
+                <figure>
+                  <img src={image.src} alt={image.alt} loading="lazy" />
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
       </article>
     ))}
@@ -62,6 +75,10 @@ const experiences = [
   .period { color: var(--graphite); font-size: 0.9rem; font-weight: 700; }
   .details h2 { margin-bottom: 4px; }
   .organization { color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .experience-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin-top: 18px; }
+  .experience-gallery figure { margin: 0; border: 1.5px solid var(--ink); background: var(--sheet); }
+  .experience-gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .experience-gallery figcaption { padding: 7px 10px; border-top: 1px solid var(--rule); color: var(--graphite); font-size: 0.86rem; }
   @media (max-width: 600px) {
     .experience { grid-template-columns: 1fr; gap: 8px; }
   }
