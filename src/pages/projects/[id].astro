@@ -37,7 +37,17 @@ const jsonld = {
         {d.links.length > 0 && (
           <div>
             <dt>Links</dt>
-            <dd class="links">{d.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</dd>
+            <dd class="links">
+              {d.links.map((l) =>
+                l.url.endsWith('.pdf') ? (
+                  <a class="download-link" href={l.url} download>
+                    ↓ {l.label}
+                  </a>
+                ) : (
+                  <a href={l.url} rel="noopener">{l.label}</a>
+                )
+              )}
+            </dd>
           </div>
         )}
       </dl>
@@ -83,6 +93,21 @@ const jsonld = {
   dt { color: var(--graphite); font-size: 0.9rem; }
   dd { margin: 0; max-width: 70ch; }
   .links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .download-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--sheet);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .download-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
   @media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
 
   .video { aspect-ratio: 16 / 9; border: 1.5px solid var(--ink); margin-bottom: 40px; background: var(--ink); }
