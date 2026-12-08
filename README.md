@@ -49,11 +49,12 @@ Images in the body: `![Wiring diagram](/images/aeroguard/wiring.png)`. Keep phot
 
 After that, every `git push` updates the site automatically.
 
-## Get indexed by Google
+## Google Search Console and Bing Webmaster Tools
 
-1. Go to Google Search Console and add a **Domain** property for `hethmaheswari.com`.
-2. Verify it by adding the TXT record Google gives you at your registrar.
-3. Under **Sitemaps**, submit `sitemap-index.xml`.
-4. Under **URL inspection**, enter `https://hethmaheswari.com/` and click **Request indexing**. Do the same for `/projects/`.
+Ownership is handled through Cloudflare, so no verification environment variables or verification meta tags are required.
 
-Indexing usually takes a few days to a couple of weeks. Searching your name will work best once other sites link to you, so put the URL on your Devpost, GitHub profile, LinkedIn and résumé.
+1. Submit `https://hethmaheswari.com/sitemap-index.xml` in Google Search Console under **Sitemaps**.
+2. Submit the same sitemap URL in Bing Webmaster Tools.
+3. Optionally request indexing or crawling for `/`, `/projects/`, `/experiences/`, and `/credentials/`.
+
+The site also declares `Sitemap: https://hethmaheswari.com/sitemap-index.xml` in `/robots.txt`, allowing both search engines to discover it while crawling. Indexing usually takes several days to a few weeks.
