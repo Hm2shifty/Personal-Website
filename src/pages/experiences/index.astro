@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const experiences = [
+  {
+    role: 'Captain',
+    organization: 'FTC Team Swervo 26256',
+    period: 'Present',
+    description: 'Lead robot strategy, team coordination, engineering documentation and competition preparation.',
+  },
+  {
+    role: 'Training Warrant Officer',
+    organization: 'Royal Canadian Army Cadets',
+    period: 'Present',
+    description: 'Support training, leadership development and organized team activities.',
+  },
+  {
+    role: 'Student Researcher',
+    organization: 'Robotics, Computer Vision and Biomedical Engineering',
+    period: 'Present',
+    description: 'Build assistive technology and investigate physics-informed models and gait-based robotic systems.',
+  },
+];
+---
+<Base
+  title="Experiences — Heth Maheswari"
+  description="Leadership, research and engineering experiences from Heth Maheswari."
+>
+  <section class="wrap page-head">
+    <h1>Experiences</h1>
+    <p>Leadership, research and hands-on engineering beyond the classroom.</p>
+  </section>
+
+  <section class="wrap timeline" aria-label="Experience history">
+    {experiences.map((experience) => (
+      <article class="experience">
+        <div class="meta">
+          <p class="period">{experience.period}</p>
+        </div>
+        <div class="details">
+          <h2>{experience.role}</h2>
+          <p class="organization">{experience.organization}</p>
+          <p>{experience.description}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .page-head { padding-top: clamp(32px, 6vw, 64px); }
+  .page-head h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
+  .timeline { border-top: 1.5px solid var(--ink); }
+  .experience {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .meta, .details p { margin: 0; }
+  .period { color: var(--graphite); font-size: 0.9rem; font-weight: 700; }
+  .details h2 { margin-bottom: 4px; }
+  .organization { color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  @media (max-width: 600px) {
+    .experience { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

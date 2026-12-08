@@ -11,6 +11,11 @@ const { title, description, image = '/og.png', jsonld } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
+
+const SOCIAL_LINKS = [
+  { label: 'Instagram — Personal', shortLabel: 'Personal', url: 'https://www.instagram.com/heth.maheswari/' },
+  { label: 'Instagram — Engineering', shortLabel: 'Engineering', url: 'https://www.instagram.com/buildwithheth/' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -48,8 +53,16 @@ const path = Astro.url.pathname;
           <li>
             <a href="/projects/" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
           </li>
+          <li><a href="/experiences/" aria-current={path.startsWith('/experiences') ? 'page' : undefined}>Experiences</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
+        <div class="social-nav" aria-label="Instagram accounts">
+          {SOCIAL_LINKS.map(link => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+              Instagram — {link.shortLabel}
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
 
@@ -58,6 +71,13 @@ const path = Astro.url.pathname;
     <footer class="site-foot">
       <div class="wrap">
         <p>© {new Date().getFullYear()} Heth Maheswari. Built in Mississauga.</p>
+        <div class="social-links">
+          {SOCIAL_LINKS.map(link => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+              {link.shortLabel}
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   </body>
@@ -71,5 +91,23 @@ const path = Astro.url.pathname;
   nav ul a { color: var(--graphite); text-decoration: none; font-weight: 500; padding: 6px 0; }
   nav ul a:hover, nav ul a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .site-foot { border-top: 1px solid var(--rule); margin-top: 96px; padding: 28px 0; color: var(--graphite); font-size: 0.9rem; }
+  .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .site-foot p { margin: 0; }
+  .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .social-links a {
+    color: var(--ink); text-decoration: none; font-weight: 700;
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 10px;
+  }
+  .social-links a:hover { background: var(--ink); color: var(--sheet); }
+  .social-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .social-nav a {
+    color: var(--ink); text-decoration: none; font-size: 0.78rem; font-weight: 700;
+    padding: 5px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+  }
+  .social-nav a:hover { background: var(--ink); color: var(--sheet); }
+  @media (max-width: 720px) {
+    nav { padding-top: 12px; padding-bottom: 12px; }
+    nav ul { order: 3; width: 100%; gap: 14px; overflow-x: auto; }
+    .social-nav { margin-left: auto; }
+  }
 </style>
